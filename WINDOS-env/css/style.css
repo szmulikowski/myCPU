@@ -1,0 +1,489 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #0d0d10;
+    color: #f1f5f9;
+    height: 100vh;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+.sidebar-left {
+    width: 300px;
+    background: rgba(18, 18, 22, 0.85);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-image {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.brand-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #f3f4f6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-box input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #ffffff;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-box input:focus {
+    border-color: #10b981;
+}
+
+.explorer-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.explorer-section {
+    margin-bottom: 24px;
+}
+
+.section-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.file-card:hover {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.4);
+    transform: translateX(4px);
+}
+
+.file-card .icon {
+    font-size: 1.3rem;
+}
+
+.file-card .name {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+}
+
+.drive-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.drive-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.drive-card:hover {
+    border-color: rgba(255, 215, 0, 0.4);
+    background: rgba(255, 215, 0, 0.08);
+}
+
+.network-card:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.mini-progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.mini-fill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.space-info {
+    font-size: 0.68rem;
+    color: #94a3b8;
+}
+
+.workspace-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background: #0d0d10;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.brand-logo-center {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: auto;
+    padding: 10px 24px;
+    background: rgba(0, 162, 255, 0.05);
+    border: 1px solid rgba(0, 162, 255, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 20px rgba(0, 162, 255, 0.15);
+}
+
+.logo-medion {
+    font-size: 4.8rem;
+    font-weight: 700;
+    color: #38bdf8;
+    letter-spacing: 2px;
+}
+
+.logo-erazer {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: #00d2ff;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+}
+
+.logo-gaming {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #1d4ed8;
+    background: #38bdf8;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 1.5px;
+}
+
+.workspace-placeholder {
+    text-align: center;
+    color: #475569;
+    margin-bottom: auto;
+}
+
+.sidebar-right {
+    width: 280px;
+    background: rgba(18, 18, 22, 0.85);
+    backdrop-filter: blur(16px);
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.widget-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.widget-card .widget-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.widget-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+#widget-clock {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffd700;
+    letter-spacing: 1px;
+}
+
+#widget-date {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.weather-widget {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.weather-select {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    outline: none;
+    cursor: pointer;
+}
+
+.weather-select option {
+    background: #1e1e2e;
+    color: #fff;
+}
+
+.weather-body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.weather-icon {
+    font-size: 2.2rem;
+}
+
+.weather-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.temp {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.city {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.weather-status {
+    font-size: 0.8rem;
+    color: #10b981;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+.weather-stats {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: #a1a1aa;
+}
+
+.stat-val {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #f3f4f6;
+}
+
+.weather-forecast {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.forecast-day {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 6px;
+    padding: 6px 4px;
+    text-align: center;
+    font-size: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.forecast-day .day-name {
+    color: #a1a1aa;
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+}
+
+.forecast-day .day-icon {
+    font-size: 1.1rem;
+    margin: 2px 0;
+}
+
+.forecast-day .day-temp {
+    font-weight: 600;
+    color: #fff;
+}
+
+.storage-body {
+    margin-top: 8px;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #059669);
+    border-radius: 6px;
+}
+
+.storage-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.storage-percent {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.modal-overlay.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.modal-window {
+    background: #1e1e2e;
+    color: #ffffff;
+    width: 90%;
+    max-width: 650px;
+    max-height: 80vh;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 15px 20px;
+    background: #252538;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close-btn:hover {
+    color: #fff;
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
